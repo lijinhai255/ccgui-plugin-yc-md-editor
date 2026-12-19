@@ -1,0 +1,23 @@
+manifest.json
+  s_aab1d6deb11e40::t_03a570665283a8 5
+editor.test.js
+  s_aab1d6deb11e40::t_03a570665283a8 13
+.github/workflows/release.yml
+  s_aab1d6deb11e40::t_03a570665283a8 3,10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e28cd11761cecf793377e17c75dfd2d4836f93ab",
+  "prompts": {},
+  "sessions": {
+    "s_aab1d6deb11e40": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a289e2-d5fb-70f0-b095-420faca0902a",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "lijinhai255 <47961590+lijinhai255@users.noreply.github.com>"
+    }
+  }
+}
