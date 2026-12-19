@@ -1,0 +1,31 @@
+.github/workflows/release.yml
+  s_aab1d6deb11e40::t_9ab28f6707ca2e 1-22
+editor.test.js
+  s_aab1d6deb11e40::t_739b7bf074a39d 1-359
+LICENSE
+  s_aab1d6deb11e40::t_bac8bcd61b757b 1-21
+README.md
+  s_aab1d6deb11e40::t_f52f424f7fde35 1-23
+package-lock.json
+  s_aab1d6deb11e40::t_45618ca70f82de 1-1087
+vendor/editor.css
+  s_aab1d6deb11e40::t_b4557214221c88 1-175
+vendor/editor.js
+  s_aab1d6deb11e40::t_7fb77aa5719eaa 1-352
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "91d68f65fed1733e8a2e80316bec566dd259c128",
+  "prompts": {},
+  "sessions": {
+    "s_aab1d6deb11e40": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a289e2-d5fb-70f0-b095-420faca0902a",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "lijinhai255 <47961590+lijinhai255@users.noreply.github.com>"
+    }
+  }
+}
