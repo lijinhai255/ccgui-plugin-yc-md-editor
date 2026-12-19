@@ -1,0 +1,175 @@
+/* src/markdown-editor.css */
+.yc-md {
+  position: relative;
+  background: var(--yc-background, #fff);
+  color: var(--yc-foreground, #212522);
+  font: 1rem/1.75 var(--yc-font-family, system-ui, sans-serif);
+  border: 1px solid var(--yc-border, #d8ded4);
+  border-radius: var(--yc-radius, .75rem);
+  overflow-wrap: anywhere;
+}
+.yc-md:focus-within {
+  border-color: var(--yc-primary, #315f47);
+}
+.yc-md .tiptap {
+  outline: none;
+  min-height: 16rem;
+  padding: 1.5rem;
+  overflow-x: auto;
+}
+.yc-md .tiptap :is(h1, h2, h3, h4, h5, h6) {
+  font-weight: 650;
+  line-height: 1.35;
+  margin: 1em 0 .5em;
+}
+.yc-md .tiptap h1 {
+  font-size: 2em;
+}
+.yc-md .tiptap h2 {
+  font-size: 1.5em;
+}
+.yc-md .tiptap h3 {
+  font-size: 1.25em;
+}
+.yc-md .tiptap > :first-child {
+  margin-top: 0;
+}
+.yc-md .tiptap > p {
+  margin: .65em 0;
+}
+.yc-md .tiptap ul {
+  list-style: disc;
+  padding-inline-start: 1.5em;
+}
+.yc-md .tiptap ol {
+  list-style: decimal;
+  padding-inline-start: 1.5em;
+}
+.yc-md .tiptap ul[data-type=taskList] {
+  list-style: none;
+  padding: 0;
+}
+.yc-md [data-type=taskList] > li {
+  display: flex;
+  gap: .6em;
+  align-items: baseline;
+}
+.yc-md input {
+  accent-color: var(--yc-primary, #315f47);
+}
+.yc-md a {
+  color: var(--yc-primary, #315f47);
+  text-decoration: underline;
+  cursor: text;
+}
+.yc-md blockquote {
+  border-inline-start: 3px solid var(--yc-border, #d8ded4);
+  padding-inline-start: 1em;
+  color: var(--yc-muted-foreground, #626b62);
+}
+.yc-md :is(code, pre, th) {
+  background: var(--yc-muted, #eef1eb);
+}
+.yc-md code {
+  padding: .1em .25em;
+  border-radius: .25em;
+  font-size: .9em;
+}
+.yc-md pre {
+  padding: 1em;
+  border-radius: .5em;
+  overflow: auto;
+  white-space: pre;
+}
+.yc-md :is(table, pre, blockquote) {
+  margin: 1em 0;
+}
+.yc-md table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.yc-md :is(td, th) {
+  border: 1px solid var(--yc-border, #d8ded4);
+  padding: .4em .75em;
+  text-align: start;
+}
+.yc-md-float {
+  position: absolute;
+  z-index: 10;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: .3rem;
+  border: 1px solid var(--yc-border, #d8ded4);
+  border-radius: var(--yc-radius, .75rem);
+  background: var(--yc-popover, var(--yc-background, #fff));
+  color: var(--yc-popover-foreground, var(--yc-foreground, #212522));
+  box-shadow: 0 6px 24px #0002;
+  font-size: .875rem;
+}
+.yc-md :is(.yc-md-tools, header, footer) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .25rem;
+}
+.yc-md header {
+  justify-content: space-between;
+}
+.yc-md footer {
+  justify-content: flex-end;
+}
+.yc-md button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: transparent;
+  border-radius: .4rem;
+  padding: .3rem .65rem;
+  cursor: pointer;
+}
+.yc-md button:is(:hover, [data-active=true]) {
+  background: var(--yc-muted, #eef1eb);
+}
+.yc-md button:disabled {
+  opacity: .5;
+  cursor: default;
+}
+.yc-md footer button:last-child {
+  background: var(--yc-primary, #315f47);
+  color: var(--yc-primary-foreground, #fff);
+}
+.yc-md-menu {
+  display: grid;
+  width: 10rem;
+}
+.yc-md-menu button {
+  text-align: start;
+}
+.yc-md-panel {
+  box-sizing: border-box;
+  padding: .65rem;
+  width: 380px;
+  max-width: 100%;
+  display: grid;
+  gap: .5rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+.yc-md-panel textarea {
+  box-sizing: border-box;
+  font: inherit;
+  color: inherit;
+  background: var(--yc-background, #fff);
+  padding: .5em;
+  border: 1px solid var(--yc-border, #d8ded4);
+  border-radius: .4rem;
+  resize: vertical;
+}
+.yc-md-panel :is(blockquote, [role=log]) {
+  white-space: pre-wrap;
+  overflow: auto;
+  max-height: 22vh;
+  margin: 0;
+}
+.yc-md-panel [role=status] {
+  color: var(--yc-destructive, #b42318);
+}
