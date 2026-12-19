@@ -167,7 +167,7 @@
   padding-inline-start: 1em;
   color: var(--yc-muted-foreground, #626b62);
 }
-.yc-md :is(code, pre, th) {
+.yc-md :is(code, th) {
   background: var(--yc-muted, #eef1eb);
 }
 .yc-md code {
@@ -175,11 +175,103 @@
   border-radius: .25em;
   font-size: .9em;
 }
-.yc-md pre {
-  padding: 1em;
-  border-radius: .5em;
+.yc-md .tiptap pre {
+  padding: 1rem 1.2rem;
+  border-radius: .65rem;
   overflow: auto;
   white-space: pre;
+  background: #161b22;
+  color: #e6edf3;
+  font:
+    .9em/1.65 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Consolas,
+    monospace;
+  -moz-tab-size: 2;
+  -o-tab-size: 2;
+  tab-size: 2;
+}
+.yc-md .tiptap pre code {
+  background: transparent;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+}
+.yc-md pre :is(.hljs-keyword, .hljs-doctag, .hljs-operator, .hljs-meta) {
+  color: #ff7b72;
+}
+.yc-md pre :is(.hljs-title, .hljs-section, .hljs-selector-id) {
+  color: #d2a8ff;
+}
+.yc-md pre :is(.hljs-attr, .hljs-literal, .hljs-number, .hljs-type, .hljs-variable, .hljs-attribute) {
+  color: #79c0ff;
+}
+.yc-md pre :is(.hljs-string, .hljs-regexp, .hljs-meta .hljs-string) {
+  color: #a5d6ff;
+}
+.yc-md pre :is(.hljs-built_in, .hljs-symbol, .hljs-title.class_) {
+  color: #ffa657;
+}
+.yc-md pre :is(.hljs-name, .hljs-selector-tag, .hljs-selector-class) {
+  color: #7ee787;
+}
+.yc-md pre :is(.hljs-comment, .hljs-quote) {
+  color: #9da7b3;
+}
+.yc-md .yc-md-diagram {
+  margin: 1em 0;
+  border: 1px solid var(--yc-border, #d8ded4);
+  border-radius: .7rem;
+  overflow: hidden;
+  background: var(--yc-background, #fff);
+}
+.yc-md .yc-md-diagram [hidden] {
+  display: none;
+}
+.yc-md .yc-md-diagram-tools {
+  display: flex;
+  align-items: center;
+  gap: .25rem;
+  padding: .35rem .65rem;
+  border-bottom: 1px solid var(--yc-border, #d8ded4);
+  font: 500 .8rem/1.5 system-ui, sans-serif;
+  color: var(--yc-muted-foreground, #596578);
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.yc-md .yc-md-diagram-tools span {
+  flex: 1;
+}
+.yc-md .yc-md-diagram-tools button {
+  background: transparent;
+  font: inherit;
+  color: var(--yc-foreground, #2f4157);
+  cursor: pointer;
+  border: 0;
+  border-radius: .35rem;
+  padding: .3rem .55rem;
+}
+.yc-md .yc-md-diagram-tools button:hover {
+  background: var(--yc-muted, #edf2f9);
+}
+.yc-md .yc-md-diagram-canvas {
+  background: #f8fafc;
+  overflow: auto;
+}
+.yc-md .yc-md-diagram-canvas img {
+  display: block;
+  margin: auto;
+  max-width: 100%;
+  height: auto;
+}
+.yc-md .yc-md-diagram-canvas img.is-full {
+  max-width: none;
+}
+.yc-md .yc-md-diagram pre {
+  margin: 0;
+  border-radius: 0;
 }
 .yc-md :is(table, pre, blockquote) {
   margin: 1em 0;

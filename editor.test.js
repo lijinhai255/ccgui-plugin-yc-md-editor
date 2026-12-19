@@ -10,7 +10,7 @@ import { JSDOM } from "jsdom";
 test("Markdown 页签：授权一次、原文无损、保存重开与外部冲突", async (context) => {
   const manifest = JSON.parse(readFileSync("manifest.json"));
   const files = { "main.js": readFileSync("dist/main.js"), "styles.css": readFileSync("dist/styles.css") };
-  assert.equal(manifest.version, "0.4.8");
+  assert.equal(manifest.version, "0.4.9");
   assert.equal(manifest.minAppVersion, "1.3.1");
   assert.equal(manifest.sdkVersion, "^0.3.28");
   assert.deepEqual(manifest.permissions.sort(), ["agent", "composer:draft", "events", "host:session", "plugin.storage",
@@ -33,7 +33,8 @@ test("Markdown 页签：授权一次、原文无损、保存重开与外部冲�
   const directory = mkdtempSync(join(tmpdir(), "yc-md-editor-"));
   context.after(() => rmSync(directory, { recursive: true, force: true }));
   const plan = join(directory, "PLAN.md");
-  const original = "# 初稿\r\n\r\n* 任务\r\n";
+  const original = "# 初稿\r\n\r\n* 任务\r\n\r\n```tsx\r\nfunction createRouter() { return <AuthPage /> }\r\n```\r\n" +
+    "\r\n```mermaid\r\nflowchart LR\r\n  A[安装依赖] --> B[启动服务]\r\n```\r\n";
   writeFileSync(plan, original);
   const readPlan = () => readFileSync(plan, "utf8");
   let expanded = false;
@@ -162,6 +163,13 @@ test("Markdown 页签：授权一次、原文无损、保存重开与外部冲�
   await click("docs");
   await click("PLAN.md");
   const outline = document.querySelector('button[aria-label="目录"]');
+  assert.equal(document.querySelector("pre .hljs-keyword")?.textContent, "function");
+  assert.match(document.querySelector(".yc-md-diagram img")?.src ?? "", /^data:image\/svg\+xml,/);
+  await click("查看源码");
+  assert.equal(document.querySelector(".yc-md-diagram pre").hidden, false);
+  await click("查看图表");
+  assert.equal(document.querySelector(".yc-md-diagram pre").hidden, true);
+  assert.doesNotMatch(files["main.js"].toString(), /\blocalStorage\b/);
   assert.equal(outline?.getAttribute("aria-expanded"), "false");
   const scroll = context.mock.fn();
   document.querySelector(".tiptap h1").scrollIntoView = scroll;
