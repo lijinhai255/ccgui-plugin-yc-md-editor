@@ -1,3 +1,88 @@
+/* src/markdown-outline.css */
+.yc-md-outline {
+  container-type: inline-size;
+  position: sticky;
+  top: .625rem;
+  height: 0;
+  z-index: 5;
+  font: 500 .8125rem/1.5 var(--yc-font-family, system-ui, sans-serif);
+}
+.yc-md-outline-card {
+  position: absolute;
+  inset-inline-end: .625rem;
+  max-width: calc(100% - 1.25rem);
+  box-sizing: border-box;
+  border: 1px solid var(--yc-border, #d8ded4);
+  border-radius: var(--yc-radius, .75rem);
+  background: var(--yc-popover, var(--yc-background, #fff));
+  color: var(--yc-popover-foreground, var(--yc-foreground, #212522));
+  box-shadow: 0 2px 8px #0000000d;
+}
+.yc-md-outline-card:has(nav) {
+  width: 18rem;
+  box-shadow: 0 8px 28px #0002, 0 2px 6px #0001;
+}
+.yc-md-outline .yc-md-outline-card button {
+  display: flex;
+  width: 100%;
+  box-sizing: border-box;
+  align-items: center;
+  gap: .375rem;
+  padding: .375rem .625rem;
+  background: transparent;
+  border: 0;
+  border-radius: .375rem;
+  text-align: start;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.yc-md-outline .yc-md-outline-card > button {
+  border-radius: inherit;
+}
+.yc-md-outline .yc-md-outline-card > button[aria-expanded=true] {
+  padding: .625rem .875rem;
+  font-weight: 600;
+}
+.yc-md-outline-card small {
+  color: var(--yc-muted-foreground, #626b62);
+  margin-inline-end: auto;
+  font-variant-numeric: tabular-nums;
+}
+.yc-md-outline-card span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.yc-md-outline-card nav {
+  position: relative;
+  border-top: 1px solid var(--yc-border, #d8ded4);
+  padding: .375rem;
+  max-height: min(52vh, 24rem, 100cqh - 5rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.yc-md-outline .yc-md-outline-card button:is([data-level="1"], [data-level="2"]) {
+  font-weight: 600;
+}
+.yc-md-outline .yc-md-outline-card button:hover {
+  background: var(--yc-muted, #eef1eb);
+}
+.yc-md-outline .yc-md-outline-card button:focus-visible {
+  outline: 2px solid var(--yc-primary, #315f47);
+  outline-offset: -2px;
+}
+.yc-md-outline .yc-md-outline-card button[aria-current] {
+  background: color-mix(in srgb, var(--yc-primary, #315f47) 11%, transparent);
+  color: var(--yc-primary, #315f47);
+}
+@container (max-width: 32rem) {
+  .yc-md-outline-card > button[aria-expanded=false] span {
+    display: none;
+  }
+}
+
 /* src/markdown-editor.css */
 .yc-md {
   position: relative;
@@ -16,6 +101,21 @@
   min-height: 16rem;
   padding: 1.5rem;
   overflow-x: auto;
+}
+.yc-md:has(> .yc-md-outline) {
+  container-type: inline-size;
+}
+.yc-md:has(> .yc-md-outline) .tiptap {
+  padding-inline-end: 5.5rem;
+}
+.yc-md .tiptap :is(h1, h2, h3, h4, h5, h6) {
+  scroll-margin-block-start: 1rem;
+}
+@container (max-width: 32rem) {
+  .yc-md:has(> .yc-md-outline) .tiptap {
+    padding-inline-end: 3.25rem;
+    padding-inline-start: .875rem;
+  }
 }
 .yc-md .tiptap :is(h1, h2, h3, h4, h5, h6) {
   font-weight: 650;

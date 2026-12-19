@@ -10,7 +10,7 @@ import { JSDOM } from "jsdom";
 test("Markdown 页签：授权一次、原文无损、保存重开与外部冲突", async (context) => {
   const manifest = JSON.parse(readFileSync("manifest.json"));
   const files = { "main.js": readFileSync("dist/main.js"), "styles.css": readFileSync("dist/styles.css") };
-  assert.equal(manifest.version, "0.4.7");
+  assert.equal(manifest.version, "0.4.8");
   assert.equal(manifest.minAppVersion, "1.3.1");
   assert.equal(manifest.sdkVersion, "^0.3.28");
   assert.deepEqual(manifest.permissions.sort(), ["agent", "composer:draft", "events", "host:session", "plugin.storage",
@@ -161,6 +161,14 @@ test("Markdown 页签：授权一次、原文无损、保存重开与外部冲�
   assert.doesNotMatch(document.body.textContent, /secret.txt/);
   await click("docs");
   await click("PLAN.md");
+  const outline = document.querySelector('button[aria-label="目录"]');
+  assert.equal(outline?.getAttribute("aria-expanded"), "false");
+  const scroll = context.mock.fn();
+  document.querySelector(".tiptap h1").scrollIntoView = scroll;
+  await act(async () => outline.click());
+  await click("初稿");
+  assert.equal(scroll.mock.callCount(), 1);
+  assert.equal(outline.getAttribute("aria-expanded"), "false");
   await click("保存");
   assert.equal(writes.length, 0);
   assert.equal(readPlan(), original);

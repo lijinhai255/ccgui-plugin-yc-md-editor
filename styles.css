@@ -48,7 +48,7 @@
 .yc-mde-empty button { margin: auto; }
 .yc-mde-note, .yc-mde [role=alert] { display: flex; flex-wrap: wrap; align-items: center; padding: 9px 18px; }
 .yc-mde [role=alert] { color: var(--yc-destructive); }
-.yc-mde-scroll { flex: 1; }
+.yc-mde-scroll { flex: 1; container-type: size; }
 .yc-mde .yc-md { background: transparent; border: 0; max-width: 920px; margin: auto; }
 .yc-mde-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 5px 10px; }
 .yc-mde-actions span, .yc-mde summary { font-size: 12px; color: var(--yc-muted-foreground); }

@@ -710,7 +710,7 @@ export default function activate(ctx) {
         </div>}
         {file ? <div className="yc-mde-scroll" onBlur={() => setMenu(null)} onMouseDown={() => setMenu(null)}>
           <MarkdownEditor ref={editorRef} key={file.path + ":" + file.loadedVersion} documentKey={file.path}
-            value={draft} onChange={change} disabled={busy || !!preview} onAi={writer.generate} />
+            outlineLabel="目录" value={draft} onChange={change} disabled={busy || !!preview} onAi={writer.generate} />
         </div> : <div className="yc-mde-empty">
           {busy ? "正在读取…" : nodes.length ? "从左侧选择 Markdown 文件" : folder
             ? "此文件夹下未找到 .md 或 .markdown 文件。"
